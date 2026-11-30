@@ -3,6 +3,8 @@
 Flask + PostgreSQL (Supabase), Docker, GitHub Actions, Render (Blueprint),
 Grafana Cloud (disponibilidade) e Sentry (erros).
 
+Aplicação publicada: https://tarefas-devops-x7xn.onrender.com/
+
 ## Rotas
 
 | Método | Rota                     | Função                          |
