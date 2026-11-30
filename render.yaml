@@ -1,0 +1,19 @@
+# Blueprint do Render: a infraestrutura descrita como código
+services:
+  - type: web
+    name: tarefas-devops
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    # Só publica depois que a pipeline (CI) passar
+    autoDeployTrigger: checksPass
+    envVars:
+      # sync: false = o valor é preenchido no painel do Render, nunca no Git
+      - key: DATABASE_URL
+        sync: false
+      - key: SENTRY_DSN
+        sync: false

@@ -1,0 +1,33 @@
+# Pipeline de qualidade: se um job falhar, a pipeline falha
+stages:
+  - lint
+  - test
+
+default:
+  image: python:3.12-slim
+  before_script:
+    - pip install --no-cache-dir -r requirements-dev.txt
+
+ruff:
+  stage: lint
+  script:
+    - ruff check .
+    - ruff format --check .
+
+pytest:
+  stage: test
+  services:
+    # PostgreSQL temporário, criado e destruído junto com o job
+    - name: postgres:16-alpine
+      alias: postgres
+  variables:
+    POSTGRES_DB: tarefas_test
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: postgres # senha descartável, só existe dentro do job
+    TEST_DATABASE_URL: postgresql://postgres:postgres@postgres:5432/tarefas_test
+  script:
+    - pytest -v --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml

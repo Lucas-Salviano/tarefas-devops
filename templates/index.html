@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de tarefas</title>
+  <style>
+    body { font-family: sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+    li { display: flex; gap: .5rem; align-items: center; padding: .4rem 0; }
+    li span { flex: 1; overflow-wrap: anywhere; }
+    .concluida { text-decoration: line-through; color: #777; }
+    .erro { color: #b00020; }
+    input[name="titulo"] { width: 70%; padding: .4rem; }
+    button { padding: .4rem .8rem; }
+    ul { list-style: none; padding: 0; }
+  </style>
+</head>
+<body>
+  <h1>Cadastro de tarefas</h1>
+
+  {% if erro %}<p class="erro">{{ erro }}</p>{% endif %}
+
+  <form method="post" action="{{ url_for('criar') }}">
+    <input name="titulo" placeholder="Nova tarefa" aria-label="Título da tarefa">
+    <button>Criar</button>
+  </form>
+
+  <ul>
+    {% for tarefa in tarefas %}
+    <li>
+      <span class="{{ 'concluida' if tarefa.concluida }}">{{ tarefa.titulo }}</span>
+      {% if not tarefa.concluida %}
+      <form method="post" action="{{ url_for('concluir', tarefa_id=tarefa.id) }}">
+        <button>Concluir</button>
+      </form>
+      {% endif %}
+      <form method="post" action="{{ url_for('excluir', tarefa_id=tarefa.id) }}">
+        <button>Excluir</button>
+      </form>
+    </li>
+    {% else %}
+    <li>Nenhuma tarefa cadastrada.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
