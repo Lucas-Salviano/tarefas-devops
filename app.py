@@ -1,6 +1,5 @@
 """Cadastro de tarefas: Flask + PostgreSQL + Sentry."""
 
-import json
 import os
 
 import psycopg2

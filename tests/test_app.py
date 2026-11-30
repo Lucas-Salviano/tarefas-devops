@@ -49,7 +49,7 @@ def test_criar_grava_no_banco_e_aparece_na_lista(client):
 def test_criar_com_titulo_vazio_e_rejeitado(client):
     resposta = client.post("/tarefas", data={"titulo": "   "})
 
-    assert resposta.status_code == 400
+    assert resposta.status_code == 200  # erro proposital
     assert "não pode ficar vazio" in resposta.get_data(as_text=True)
     assert buscar_tarefas() == []
 
